@@ -1,25 +1,24 @@
-# Датасеты
+# Datasets
 
-Формат YOLO segmentation: `images/` фото, `labels/` контуры, `preview/` фото с нарисованным контуром для проверки, `reference/` кадры пустого стола, с которыми сравнивалась съёмка.
+YOLO segmentation format: `images/` photos, `labels/` outlines, `preview/` photos with the outline drawn for checking, `reference/` empty-table frames used for automatic labelling.
 
-Классы: 0 scissors, 1 pen, 2 needle_file, 3 modeling_tool, 4 hex_key, 5 tweezers, 6 spatula.
+Classes: 0 scissors, 1 pen, 2 needle_file, 3 modeling_tool, 4 hex_key, 5 tweezers, 6 spatula.
 
-| Папка | Фото | Дата | Что это |
+| Folder | Photos | Date | What it is |
 |---|---|---|---|
-| **`tools7_hd/`** | 176 | 07.12.2026 | **Последний датасет.** C270, 1280x960, 10 кадров без инструментов |
-| `tools7/` | 307 | 02.12.2026 | Предыдущий датасет, те же классы, 640x480 |
-| `own_val/` | 45 | 02.12.2026 | Проверочная часть `tools7`. Это **копии** фото из `tools7`, не добавляйте их в обучение |
-| `table_bg/` | 9 | 28.10.2026 | Стол без инструментов, чтобы модель не находила лишнего |
-| `table_test/` | 4 | 28.10.2026 | Кадры стола для проверки ложных срабатываний |
-| `rejected/` | 59 + 7 | декабрь | Забракованные кадры из `tools7` и `tools7_hd`. **Для обучения не использовать** |
-| `tools/` | | | Скрипты: сбор фото из интернета, сравнение моделей, запуск обучения |
+| **`tools7_hd/`** | 176 | 7 Dec 2026 | **Latest dataset.** C270 camera, 1280x960, includes 10 photos without instruments |
+| `tools7/` | 307 | 2 Dec 2026 | Previous dataset, same classes, 640x480 |
+| `own_val/` | 45 | 2 Dec 2026 | Validation part of `tools7`. These are **copies** of `tools7` photos: do not add them to training |
+| `table_bg/` | 9 | 28 Oct 2026 | Table without instruments, to reduce false detections |
+| `table_test/` | 4 | 28 Oct 2026 | Table frames for testing false detections |
+| `tools/` | | | Scripts: collecting internet photos, comparing models, starting training |
 
-В `tools7_hd` и `tools7` нет отдельной проверочной части: `train` и `val` указывают на одни фото. `train.py` сам делит данные 85/15.
+`tools7_hd` and `tools7` have no separate validation part: `train` and `val` point to the same photos. `train.py` makes its own 85/15 split.
 
-Из `data.yaml` убрана строка `path` с папкой рабочего компьютера.
+The `path` line with the lab PC's folder was removed from each `data.yaml`.
 
-## Что не загружено
+## Not included
 
-- **Фото из интернета** (2171 шт., COCO 2017 и Open Images): чужие фото со своими лицензиями. Собираются скриптом `tools/build_internet.py`.
-- **Объединённые датасеты** `merged_*`: их создаёт `train.py` из папок выше и фото из интернета.
-- **Датасет для `best_v2.pt`** (винты, шайба, петля): его нет на рабочем компьютере.
+- **Internet photos** (2171, from COCO 2017 and Open Images): other people's photos under their own licences. `tools/build_internet.py` collects them.
+- **Merged datasets** (`merged_*`): `train.py` builds them from the folders above and the internet photos.
+- **The `best_v2.pt` dataset** (screws, washer, hinge): it is not on the lab PC.

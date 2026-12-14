@@ -1,69 +1,104 @@
-# KUKA KR6: захват и раскладка инструментов по голосу
+# Robot-Assisted Surgical Instrument Manipulation
 
-Робот KUKA KR 6 R900-2 находит инструменты на столе камерой (YOLO + ArUco-маркеры), берёт их двухпальцевым пневматическим гриппером и раскладывает на поднос (Mayo tray). Команды подаются голосом или из меню в терминале. Всё работает на ROS 2 Jazzy и MoveIt 2, с контроллером KRC4 связь идёт через EKI.
+**A KUKA KR6 robot arm that finds instruments with its wrist camera, picks them up and lays them out on a tray, on a voice command.**
 
-Состояние на 10 декабря 2026.
+![ROS 2](https://img.shields.io/badge/ROS_2-Jazzy-669BBC)
+![MoveIt](https://img.shields.io/badge/MoveIt-2-C1121F)
+![YOLO](https://img.shields.io/badge/YOLO11s-segmentation-780000)
+![Vosk](https://img.shields.io/badge/Speech-Vosk_offline-AE1F23)
+![KUKA](https://img.shields.io/badge/KUKA-KR6_R900--2-003049)
 
-## Где что лежит
+International Internship Pilot Program (IIPP) · BioDesign Lab, Asia University, Taiwan · Oct – Dec 2026
 
-| Папка | Что это |
+<p align="center">
+  <img src="docs/photos/demo.gif" height="380" alt="The arm carries tools from the table to the mat">
+  <img src="docs/manual/images/robot-cell.jpg" height="380" alt="KUKA KR6 with the gripper and camera above the marker table">
+</p>
+
+Videos: [picking from the table](docs/videos/pick-from-table.mp4) · [table to mat](docs/videos/table-to-mat.mp4) · [tray layout](docs/videos/tray-layout.mp4)
+
+## What it does
+
+- **Listens.** Offline speech recognition turns a spoken tool name into a robot task. A terminal menu does the same without a microphone.
+- **Sees.** A YOLO segmentation model finds 7 instruments: scissors, pen, needle file, modeling tool, hex key, tweezers and spatula. A second model finds screws, washers and hinges.
+- **Locates.** ArUco markers on the table convert camera pixels into robot coordinates. The mean calibration error is about 1 mm.
+- **Picks.** The outline of each tool gives the grasp point and angle for a two-finger pneumatic gripper.
+- **Lays out.** Tools go on a Mayo tray in a fixed order, handles towards the person.
+
+## Manual
+
+**[Start here: Quick start](docs/manual/01-quick-start.md)**, about 10 minutes from switching on the robot to the first pick.
+
+| Page | What is in it |
 |---|---|
-| [`src/`](src) | **Текущая рабочая версия** кода, ROS 2 пакеты. Запускать надо её |
-| [`datasets/`](datasets) | Фото с разметкой для обучения YOLO. Последний датасет: `tools7_hd` |
-| [`training_results/`](training_results) | Метрики и графики обучения трёх моделей |
-| [`archive/`](archive) | **Предыдущие версии** файлов с датами и причиной изменения. Для запуска не нужны |
-| [`logs/`](logs) | Логи, снимки стола во время раскладки |
-| [`docs/RUN.md`](docs/RUN.md) | Как собрать и запустить |
-| [`docs/FILES.md`](docs/FILES.md) | Описание каждого файла проекта |
-| [`docs/HISTORY.md`](docs/HISTORY.md) | История проекта по датам |
+| [1. Quick start](docs/manual/01-quick-start.md) | Starting the robot and the PC, giving a command, shutting down |
+| [2. Control & calibration](docs/manual/02-control-and-calibration.md) | Voice, tray, moving the arm and gripper by hand, camera calibration |
+| [3. Technical reference](docs/manual/03-technical-reference.md) | Nodes, topics, models, build, poses, pneumatics, network |
+| [4. Troubleshooting & history](docs/manual/04-troubleshooting-and-history.md) | Known problems, open tasks, backups, the previous intern's work |
 
-## Как это работает
+## How it works
 
-```
-голос (voice_command_node) или меню (voice_terminal_mock)
-        │  /voice_command
-        ▼
-pick_place_coordinator ──► detect_node: YOLO, детали и поднос
-        │              └─► vision_node: цветные кубики
-        │  /execute_task
-        ▼
-control_server ──► MoveIt ──► gripper_bridge ──► KRC4 (ros_eki) ──► робот и гриппер
+```mermaid
+flowchart LR
+    A[Voice or menu] --> B[pick_place_coordinator]
+    B <--> C[detect_node<br>camera + YOLO]
+    B --> D[control_server]
+    D --> E[MoveIt]
+    E --> F[gripper_bridge]
+    F -->|EKI| G[KR C4 controller<br>arm + gripper]
 ```
 
-## Какие веса YOLO используются
+## Repository
 
-Веса лежат в `src/kuka_ros2_demo/data/`.
+| Folder | What it is |
+|---|---|
+| [`src/`](src) | **Current working version**: the ROS 2 packages. Run this one |
+| [`docs/`](docs) | [Manual](docs/manual/01-quick-start.md), [description of every file](docs/FILES.md), [history](docs/HISTORY.md), photos and videos |
+| [`datasets/`](datasets) | Labelled training photos. The latest set is `tools7_hd` |
+| [`training_results/`](training_results) | Metrics and plots of the three trained models |
+| [`archive/`](archive) | **Previous versions** by date, with what changed after each |
+| [`logs/`](logs) | Training logs and camera frames from tray runs |
 
-| Файл | Классы | Статус |
+## Models
+
+The weights are in `src/kuka_ros2_demo/data/`.
+
+| File | Finds | Status |
 |---|---|---|
-| `tools7_hd_v1.pt` | scissors, pen, needle_file, modeling_tool, hex_key, tweezers, spatula | **Текущая**, кадры 1280x960 |
-| `best_v2.pt` | black_screw, golden_screw, hinge, washer, clamp, marker | **Текущая**, работает вместе с первой |
-| `tools7_v1.pt` | те же 7 инструментов | Предыдущая, кадры 640x480. Запасная |
-| `scissors_pen.pt` | scissors, pen | Старая, обучена на фото из интернета |
-| `yoloe_scissors.pt` | scissors | Самая первая, без обучения (YOLOE zero-shot) |
+| `tools7_hd_v1.pt` | 7 instruments, 1280x960 frames | **Current** |
+| `best_v2.pt` | screws, washer, hinge (also clamp, marker) | **Current**, runs next to the first |
+| `tools7_v1.pt` | the same 7 instruments, 640x480 frames | Previous, kept as fallback |
+| `scissors_pen.pt` | scissors, pen | Old, trained on internet photos |
+| `yoloe_scissors.pt` | scissors | Oldest, zero-shot, not trained by us |
 
-## Безопасность
+## Hardware
 
-- Скорость реального робота не выше **15 %** (`velocity:=0.15`).
-- Координаты в `pick_place_constants.py` и `tray_layout.py` измерены для **этого** стола, гриппера и крепления камеры. На другой установке их нужно измерить заново.
-- **`ros_eki.src` в репозитории отличается от программы на контроллере.** На контроллере добавлено управление гриппером через `$OUT[1]` и `$OUT[2]`. Не загружайте файл из репозитория поверх рабочего.
+| | | |
+|---|---|---|
+| ![Gripper with camera](docs/photos/gripper-with-camera.jpg) | ![Gripper in SolidWorks](docs/photos/gripper-solidworks.jpg) | ![Gripper in hand](docs/photos/gripper-in-hand.jpg) |
+| Pneumatic gripper with the camera above the fingers | Housing, camera adapter and fingers in SolidWorks | 3D-printed and assembled |
+| ![Servo prototype](docs/photos/servo-gripper-prototype.jpg) | ![Air lines](docs/photos/arm-air-lines.jpg) | ![Marker detection](docs/photos/marker-detection.jpg) |
+| Servo gripper prototype | Air lines on the arm | ArUco marker detection |
 
-## Известные проблемы
+## Safety
 
-- Шестигранник с красной ручкой распознаётся как `modeling_tool`: таких фото нет в датасете.
-- `best_v2.pt` иногда видит лишний `golden_screw` поверх инструментов.
-- После изменений от 10 декабря (ускорение, ожидание неподвижной камеры) есть снимки запуска в `logs/tray_scans`, но результат этого запуска не записан.
+- Keep the real arm at **15 % speed or lower** (`velocity:=0.15`).
+- Poses in `pick_place_constants.py` and `tray_layout.py` were measured for **this** table, gripper and camera mount. Measure them again on any other setup.
+- **Do not load `ros_eki.src` from this repository over the one on the controller.** The controller version also switches the gripper valves; the copy here does not.
 
-## Чего здесь нет
+## Known issues
 
-- Исходного датасета для `best_v2.pt`: его нет на рабочем компьютере.
-- Фото из интернета (COCO, Open Images) и объединённых датасетов: см. [`datasets/README.md`](datasets/README.md).
-- Видео `Robotic Arm by Emil.mp4`: 3 ГБ, GitHub не принимает файлы больше 100 МБ.
-- Виртуальных окружений Python и папок `build/`, `install/`, `log/`: они создаются заново.
+- A hex key with a red handle is detected as a modeling tool: the dataset has no photos of one.
+- `best_v2.pt` sometimes reports a false golden screw on top of a tool.
 
-## Авторство и сторонний код
+## Not included
 
-- Исходная версия проекта (до августа 2026): Emil, <https://github.com/Harbinger-Bong/kuka_ros2>.
-- `src/kuka_robot_descriptions` и `src/kuka_eki`: сторонние пакеты, их лицензии лежат в этих папках.
-- `vosk-model-small-en-us`: готовая модель распознавания речи Vosk.
-- Модели YOLO обучены библиотекой Ultralytics (лицензия AGPL-3.0). Это важно, если проект станет публичным или коммерческим.
+- **The dataset of `best_v2.pt`**: it is not on the lab PC.
+- **Internet photos and merged datasets**: see [`datasets/README.md`](datasets/README.md).
+- **The previous intern's 3 GB video**: GitHub's limit is 100 MB per file.
+
+## Credits
+
+- **Author:** Aibike Moldobaeva · [portfolio](https://mynameisbikaa.github.io/portfolio/)
+- **Starting point:** the previous intern's project, [Harbinger-Bong/kuka_ros2](https://github.com/Harbinger-Bong/kuka_ros2)
+- **Third-party code:** `src/kuka_robot_descriptions` and `src/kuka_eki` (licences in their folders), the Vosk speech model, Ultralytics YOLO (AGPL-3.0)

@@ -1,85 +1,85 @@
-# Описание файлов
+# What each file is for
 
-Статусы: **Р** рабочий файл, **И** инструмент для настройки, **С** старый, в текущем запуске не участвует.
+**In use**: part of the current launch. **Tool**: run by hand for setup or tests. **Old**: not part of the current launch.
 
-## `src/kuka_ros2_demo/kuka_ros2_demo/`: основной код
+## `src/kuka_ros2_demo/kuka_ros2_demo/`: main code
 
-| Файл | Статус | Для чего |
+| File | Status | Purpose |
 |---|---|---|
-| `pick_place_coordinator.py` | Р | Принимает команду, запрашивает камеру, отправляет задание роботу. Ведёт раскладку на поднос |
-| `control_server.py` | Р | Выполняет движения: park, захват, подъём, перенос, поднос |
-| `vision_detect_node.py` | Р | YOLO: что за деталь, где лежит, за какое место и под каким углом брать |
-| `vision_node.py` | Р | Поиск цветных кубиков (640x480) |
-| `camera_geometry.py` | Р | Параметры камеры, маркеры, перевод пикселей в координаты робота |
-| `pick_place_constants.py` | Р | Все позы, высоты, скорости и режимы |
-| `tray_layout.py` | Р | Размеры подноса, порядок инструментов, расчёт мест |
-| `hardware_database.py` | Р | Список деталей и цветов, которые понимает система |
-| `voice_command_node.py` | Р | Распознавание голоса (Vosk, без интернета) |
-| `voice_terminal_mock.py` | Р | Меню в терминале вместо голоса |
-| `vosk-model-small-en-us/` | Р | Готовая английская модель речи |
-| `recorder.py` | И | Запись эпизодов работы для будущего обучения |
-| `benchmark_logger.py` | И | Замер времени и результатов серии запусков |
-| `axis_sweep.py` | И | Проверка, до каких точек стола робот дотягивается |
-| `voice_ai_node.py` | С | Первая голосовая нода. Заменена `voice_command_node.py` |
-| `voice_whisper.py` | С | Голос через Whisper. Заменена `voice_command_node.py` |
-| `voice_bridge.py` | С | Голосовое управление по сетке из 9 точек |
-| `vision_logic_mock.py` | С | Предшественник `pick_place_coordinator.py` |
-| `vision.py` | С | Поиск чёрных объектов с оценкой глубины |
-| `grid_coordinator.py` | С | Перекладывание по сетке |
-| `surgical_pick_place.py` | С | Первая демонстрация с одним инструментом |
-| `multi_instrument_pick_place.py` | С | Первая демонстрация с несколькими инструментами |
-| `bridge_node.py` | С | Ранний мост MoveIt → EKI |
+| `pick_place_coordinator.py` | In use | Takes a command, asks the camera, sends the task to the robot. Runs the tray layout |
+| `control_server.py` | In use | Motion: park, pick, lift, hand-over, tray |
+| `vision_detect_node.py` | In use | YOLO: what the part is, where it lies, where and at what angle to grip it |
+| `vision_node.py` | In use | Finds coloured cubes (640x480) |
+| `camera_geometry.py` | In use | Camera parameters, markers, pixels to robot coordinates |
+| `pick_place_constants.py` | In use | All poses, heights, speeds and modes |
+| `tray_layout.py` | In use | Tray size, instrument order, slot planning |
+| `hardware_database.py` | In use | The parts and colours the system knows |
+| `voice_command_node.py` | In use | Offline speech recognition (Vosk) |
+| `voice_terminal_mock.py` | In use | Terminal menu instead of voice |
+| `vosk-model-small-en-us/` | In use | Ready-made English speech model |
+| `recorder.py` | Tool | Records runs as training episodes |
+| `benchmark_logger.py` | Tool | Logs times and results for a series of runs |
+| `axis_sweep.py` | Tool | Checks which table points the arm can reach |
+| `voice_ai_node.py` | Old | First voice node, replaced by `voice_command_node.py` |
+| `voice_whisper.py` | Old | Voice through Whisper, replaced by `voice_command_node.py` |
+| `voice_bridge.py` | Old | Voice control over a 9-point grid |
+| `vision_logic_mock.py` | Old | Predecessor of `pick_place_coordinator.py` |
+| `vision.py` | Old | Finds black objects with depth estimation |
+| `grid_coordinator.py` | Old | Pick and place over a grid |
+| `surgical_pick_place.py` | Old | First demo, one instrument |
+| `multi_instrument_pick_place.py` | Old | First demo, several instruments |
+| `bridge_node.py` | Old | Early MoveIt to EKI bridge |
 
-## `src/kuka_ros2_demo/data/`: модели, калибровка, проверки
+## `src/kuka_ros2_demo/data/`: models, calibration, tests
 
-| Файл | Статус | Для чего |
+| File | Status | Purpose |
 |---|---|---|
-| `*.pt` | | Веса YOLO, таблица в [главном README](../README.md) |
-| `aruco_homography_1280x960.npy` | Р | Калибровка «пиксель → стол» для YOLO, 1280x960 |
-| `aruco_homography.npy` | Р | То же для 640x480 (`vision_node`) |
-| `solve_homography_hd.py` | И | Пересчитать калибровку 1280x960 |
-| `updated_aruco.py` | И | Пересчитать калибровку 640x480 |
-| `updated_aruco_compat.py` | И | Вариант `updated_aruco.py` для другой версии OpenCV |
-| `calibrate_camera.py` | И | Калибровка объектива по шахматной доске |
-| `chessboard_9x6_25mm_A4.pdf` | И | Доска для печати |
-| `calib_views_2026-12-02/` | | 30 снимков доски для калибровки C270 |
-| `c270_calibration_2026-12-02_133855.yaml` | | Результат этой калибровки |
-| `marker_touch_test.py` | И | Проверка точности: робот подводит пальцы к маркеру или детали |
-| `marker_test_results_*`, `marker_turns_results_*`, `object_test_results_*` | | Результаты проверок точности 26.11 |
-| `park_camera_preview.py` | И | Живая картинка камеры для выбора park-позы |
-| `park_frame_*.png` | | Кадры из park-позы, по ним считалась калибровка |
-| `frame*.png`, `aruco_debug.png`, `calib_log.txt` | С | Кадры и лог прошлых калибровок |
-| `vision_debug_frame_*`, `vision_debug_mask_*` | С | Отладочные кадры поиска кубиков |
-| `vision.py` | С | Отдельный скрипт поиска кубиков без ROS |
-| `test.py` | С | Проверка YOLO с камеры. Путь к весам остался от компьютера Emil |
+| `*.pt` | | YOLO weights, see the [main README](../README.md#models) |
+| `aruco_homography_1280x960.npy` | In use | Pixel to table calibration for YOLO, 1280x960 |
+| `aruco_homography.npy` | In use | The same for 640x480 (`vision_node`) |
+| `solve_homography_hd.py` | Tool | Recomputes the 1280x960 calibration |
+| `updated_aruco.py` | Tool | Recomputes the 640x480 calibration |
+| `updated_aruco_compat.py` | Tool | `updated_aruco.py` for another OpenCV version |
+| `calibrate_camera.py` | Tool | Lens calibration with a chessboard |
+| `chessboard_9x6_25mm_A4.pdf` | Tool | The chessboard to print |
+| `calib_views_2026-12-02/` | | 30 chessboard photos used to calibrate the C270 |
+| `c270_calibration_2026-12-02_133855.yaml` | | Result of that calibration |
+| `marker_touch_test.py` | Tool | Accuracy test: the arm brings its fingertips to a marker or part |
+| `marker_test_results_*`, `marker_turns_results_*`, `object_test_results_*` | | Accuracy test results, 26 Nov |
+| `park_camera_preview.py` | Tool | Live camera view for choosing the park pose |
+| `park_frame_*.png` | | Frames from the park pose, used for calibration |
+| `frame*.png`, `aruco_debug.png`, `calib_log.txt` | Old | Frames and log of earlier calibrations |
+| `vision_debug_frame_*`, `vision_debug_mask_*` | Old | Debug images from cube detection |
+| `vision.py` | Old | Stand-alone cube detection without ROS |
+| `test.py` | Old | YOLO camera test; the weights path is from the previous intern's PC |
 
-## `src/kuka_ros2_demo/training/`: съёмка и обучение
+## `src/kuka_ros2_demo/training/`: capture and training
 
-| Файл | Статус | Для чего |
+| File | Status | Purpose |
 |---|---|---|
-| `capture_autolabel.py` | И | Съёмка с автоматической разметкой: сравнение с пустым столом |
-| `capture_tools7_hd.sh` | И | Съёмка всех 7 классов подряд |
-| `train.py` | И | Объединяет датасеты и обучает модель |
-| `capture.py` | С | Съёмка без разметки |
-| `autolabel.py` | С | Черновая разметка старой моделью |
-| `README.md` | | Инструкция (написана 27.10, для первых двух классов) |
+| `capture_autolabel.py` | Tool | Captures photos and labels them by comparing with the empty table |
+| `capture_tools7_hd.sh` | Tool | Captures all 7 classes in a row |
+| `train.py` | Tool | Merges datasets and trains the model |
+| `capture.py` | Old | Capture without labels |
+| `autolabel.py` | Old | Draft labels from an older model |
+| `README.md` | | Guide in Russian, written on 27 Oct for the first two classes |
 
-Остальное в пакете: `launch/` запуск нод, `config/` настройки планировщика Pilz, `test/` автотесты.
+The rest of the package: `launch/` starts the nodes, `config/` sets up the Pilz planner, `test/` holds the tests.
 
-## `src/kuka_eki_bridge/`: связь с роботом
+## `src/kuka_eki_bridge/`: link to the robot
 
-| Файл | Статус | Для чего |
+| File | Status | Purpose |
 |---|---|---|
-| `gripper_bridge.py` | Р | Отправляет движения MoveIt и команды гриппера на контроллер |
-| `kuka_eki_controller_node.py` | | Альтернативный мост с обратной связью от робота. Использовался в исходной версии |
-| `launch/eki_moveit_planning.launch.py` | | Запуск MoveIt для этого моста |
-| `bridge_node.py` | С | Первый простой мост |
+| `gripper_bridge.py` | In use | Sends MoveIt motions and gripper commands to the controller |
+| `kuka_eki_controller_node.py` | Old | The previous intern's bridge, with feedback from the robot |
+| `launch/eki_moveit_planning.launch.py` | Old | MoveIt launch for that bridge |
+| `bridge_node.py` | Old | First simple bridge |
 
-## Другие пакеты в `src/`
+## Other packages in `src/`
 
-| Папка | Для чего |
+| Folder | Purpose |
 |---|---|
-| `surgical_msgs/` | Сообщения между нодами: `DetectObject` (кубики), `DetectObjectYolo` (одна деталь), `DetectAllYolo` (все детали для подноса), `TaskPickPlace` (задание роботу) |
-| `kuka_eki/` | Сторонняя библиотека обмена с KRC4 и файлы для контроллера в `krl/` |
-| `kuka_robot_descriptions/` | Сторонние 3D-модели роботов KUKA и настройки MoveIt. Мы изменили: робот `kr6_r900_2` по умолчанию, параметры кинематики, пределы оси A1 ±110° |
-| `kuka_vacuum_gripper/` | 3D-модель старой присоски |
+| `surgical_msgs/` | Services between nodes: `DetectObject` (cubes), `DetectObjectYolo` (one part), `DetectAllYolo` (all parts, for the tray), `TaskPickPlace` (robot task) |
+| `kuka_eki/` | Third-party library for the KR C4 link, with the controller files in `krl/` |
+| `kuka_robot_descriptions/` | Third-party KUKA models and MoveIt setup. Our changes: `kr6_r900_2` by default, kinematics settings, A1 limit ±110° |
+| `kuka_vacuum_gripper/` | 3D model of the old suction gripper |
