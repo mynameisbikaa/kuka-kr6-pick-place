@@ -1,0 +1,20 @@
+%YAML 1.2
+---
+camera: Logitech C270 (wrist)
+image_width: 640
+image_height: 480
+camera_matrix: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 803.56141126310297, 0., 327.19616731883701, 0.,
+       803.91537328439756, 240.47249553601989, 0., 0., 1. ]
+distortion_coefficients: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [ -0.00033481087373888084, 0.92185338113727966,
+       0.0006677391633849979, -0.0025779848294878258,
+       -2.8107485326751775 ]
+rms_px: 0.147491452889845
+views: 26

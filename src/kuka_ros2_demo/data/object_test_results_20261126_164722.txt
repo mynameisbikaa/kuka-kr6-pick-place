@@ -1,0 +1,1 @@
+scissors grasp X=494.1 Y=-149.8 yaw=0.9469397526655143 width=11.3 turn=-86.9: 

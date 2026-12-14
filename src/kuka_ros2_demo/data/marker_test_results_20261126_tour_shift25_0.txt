@@ -1,0 +1,6 @@
+Low marker test, all markers, MARKER_SHIFT_MM = (25, 0), 2026-11-26.
+User format: marker, toward which marker / edge, mm.
+1 toward 3, 4 | 3 toward 9, 4 | 2 toward table edge, 3 | 4 toward table edge, 4
+5 toward 4, 3 | 6 toward 5, 3 | 7 toward 11, 3 | 8 toward 0, 3 | 9 toward 2, 3
+10 toward 0, 3 | 11 OK
+-> base frame: ~+3 mm Y (median) everywhere, X ~0  => MARKER_SHIFT_MM = (25, -3)

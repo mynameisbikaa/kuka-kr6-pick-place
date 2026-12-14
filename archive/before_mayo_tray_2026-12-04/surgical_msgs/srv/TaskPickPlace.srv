@@ -1,0 +1,11 @@
+string object_id
+geometry_msgs/Pose pick_pose
+geometry_msgs/Pose place_pose
+# 2026-11-26: false (default) = old behaviour, fixed pick orientation.
+# true = turn the gripper about the vertical so the fingers close along
+# pick_yaw_deg (base frame), keeping the fingertip XY at pick_pose.
+bool use_pick_yaw
+float64 pick_yaw_deg
+---
+bool success
+string message

@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""
+Capture + label training images for NEW classes with zero manual drawing.
+
+The plate is a uniform, static background and the camera never moves at the
+park pose, so anything that differs from an EMPTY-table reference frame is
+the object you put there. Its outline becomes the segmentation polygon.
+
+Workflow (vision nodes stopped, arm at park):
+  1. Clear the plate (markers stay), start the script -> it grabs the
+     reference.
+  2. Put ONLY objects of one class on the plate (1-2 pens, say), and either
+     press SPACE for each shot, or use --interval to shoot automatically
+     while you move/rotate them between shots. Keep your hand out of frame
+     at the shot moment (the countdown is printed).
+  3. Repeat with --label scissors, and once with --label none and the OTHER
+     parts (screws, washer, hinge) on the plate: those frames get empty
+     labels and teach the model "a golden screw is not a pen".
+
+  ~/yolo-env/bin/python capture_autolabel.py --label pen --count 60 --interval 3
+  ~/yolo-env/bin/python capture_autolabel.py --label scissors --count 60 --interval 3
+  ~/yolo-env/bin/python capture_autolabel.py --label none --count 25 --interval 3
+
+Output: ~/kuka_dataset/new/{images,labels,preview}/ + data.yaml -- directly
+usable by train.py. CHECK preview/: a frame whose outline is wrong (shadow,
+glare blob) should just be deleted (image + label).
+"""
+
+import argparse
+import os
+import time
+
+import cv2
+import numpy as np
+
+# scissors/pen first: same ids as the older datasets (new/, merged_internet/)
+CLASSES = ['scissors', 'pen', 'needle_file', 'modeling_tool', 'hex_key', 'tweezers', 'spatula']
+DEFAULT_CAMERA = '/dev/v4l/by-id/usb-046d_081b_302A0310-video-index0'
+
+
+def grab(cap, n=1):
+    frames = []
+    for _ in range(n):
+        for _ in range(3):
+            cap.grab()
+        ok, f = cap.read()
+        if ok:
+            frames.append(f)
+    return frames
+
+
+def object_polygons(frame, reference, diff_thresh, min_area):
+    """Contours of everything that differs from the empty-table reference."""
+    a = cv2.GaussianBlur(cv2.cvtColor(frame, cv2.COLOR_BGR2LAB), (5, 5), 0).astype(np.int16)
+    b = cv2.GaussianBlur(cv2.cvtColor(reference, cv2.COLOR_BGR2LAB), (5, 5), 0).astype(np.int16)
+    diff = np.abs(a - b).max(axis=2).astype(np.uint8)
+    mask = (diff > diff_thresh).astype(np.uint8)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    contours = [c for c in contours if cv2.contourArea(c) >= min_area]
+    if not contours:
+        return []
+    biggest = max(cv2.contourArea(c) for c in contours)
+    # Drop small glare/noise blobs next to a real object
+    contours = [c for c in contours if cv2.contourArea(c) >= 0.25 * biggest]
+    return [cv2.approxPolyDP(c, 1.0, True).reshape(-1, 2) for c in contours]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--label', required=True, choices=CLASSES + ['none'])
+    ap.add_argument('--out', default=os.path.expanduser('~/kuka_dataset/tools7'))
+    ap.add_argument('--camera', default=DEFAULT_CAMERA)
+    ap.add_argument('--count', type=int, default=50)
+    ap.add_argument('--interval', type=float, default=0.0,
+                    help='seconds between automatic shots; 0 = press SPACE (needs a display)')
+    ap.add_argument('--diff-thresh', type=int, default=30)
+    ap.add_argument('--min-area', type=int, default=120, help='pixels')
+    args = ap.parse_args()
+
+    cam = int(args.camera) if args.camera.isdigit() else args.camera
+    cap = cv2.VideoCapture(cam, cv2.CAP_V4L2)
+    if not cap.isOpened():
+        raise SystemExit(f'Cannot open camera {args.camera} -- is a vision node still running?')
+
+    for sub in ('images', 'labels', 'preview', 'reference'):
+        os.makedirs(os.path.join(args.out, sub), exist_ok=True)
+    with open(os.path.join(args.out, 'data.yaml'), 'w') as fh:
+        fh.write(f'path: {args.out}\ntrain: images\nval: images\nnames:\n')
+        fh.write(''.join(f'  {i}: {n}\n' for i, n in enumerate(CLASSES)))
+
+    input('Clear the plate (markers stay), keep hands out of view, press Enter...')
+    reference = np.median(np.stack(grab(cap, 15)), axis=0).astype(np.uint8)
+    cv2.imwrite(os.path.join(args.out, 'reference', time.strftime('%Y%m%d_%H%M%S.jpg')), reference)
+    noise = object_polygons(grab(cap)[0], reference, args.diff_thresh, args.min_area)
+    if noise:
+        print(f'WARNING: empty table already shows {len(noise)} changed region(s) -- '
+              f'flickering light? Raise --diff-thresh.')
+
+    input(f'Put {args.label if args.label != "none" else "the OTHER parts"} on the plate, press Enter...')
+    gui = args.interval <= 0
+    saved = 0
+    while saved < args.count:
+        if gui:
+            frame = grab(cap)[0]
+            polys = object_polygons(frame, reference, args.diff_thresh, args.min_area)
+            view = frame.copy()
+            cv2.polylines(view, [p.astype(np.int32) for p in polys], True, (0, 255, 0), 2)
+            cv2.putText(view, f'{args.label}: {saved}/{args.count}  SPACE=save q=quit', (10, 25),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+            cv2.imshow('capture', view)
+            key = cv2.waitKey(30) & 0xFF
+            if key == ord('q'):
+                break
+            if key != ord(' '):
+                continue
+        else:
+            for t in range(int(args.interval), 0, -1):
+                print(f'  move the object... shot in {t}', end='\r', flush=True)
+                time.sleep(1)
+            frame = grab(cap)[0]
+            polys = object_polygons(frame, reference, args.diff_thresh, args.min_area)
+
+        if args.label != 'none' and not polys:
+            print('\n  nothing found vs. reference -- not saved')
+            continue
+
+        h, w = frame.shape[:2]
+        stem = f'{args.label}_{time.strftime("%Y%m%d_%H%M%S")}_{saved:03d}'
+        cv2.imwrite(os.path.join(args.out, 'images', stem + '.jpg'), frame)
+        with open(os.path.join(args.out, 'labels', stem + '.txt'), 'w') as fh:
+            if args.label != 'none':
+                cls = CLASSES.index(args.label)
+                for p in polys:
+                    fh.write(f'{cls} ' + ' '.join(f'{x / w:.6f} {y / h:.6f}' for x, y in p) + '\n')
+        preview = frame.copy()
+        if args.label != 'none':
+            cv2.polylines(preview, [p.astype(np.int32) for p in polys], True, (0, 255, 0), 2)
+        cv2.imwrite(os.path.join(args.out, 'preview', stem + '.jpg'), preview)
+        saved += 1
+        print(f'\n  saved {stem}: {len(polys) if args.label != "none" else 0} object(s)')
+
+    cap.release()
+    cv2.destroyAllWindows()
+    print(f'{saved} images -> {args.out}. Check preview/ before training.')
+
+
+if __name__ == '__main__':
+    main()

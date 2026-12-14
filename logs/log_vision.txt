@@ -1,0 +1,66 @@
+[1792583004.023616419] [INFO] [vision_node]: Loaded homography from /home/bika/kuka_ws/src/kuka_ros2_demo/data/aruco_homography.npy
+[1792583004.378460984] [INFO] [vision_node]: vision_node ready -- serving /detect_object, publishing /camera/image_raw at 10.0 Hz
+[1792583115.770072475] [INFO] [vision_node]: Detection request: color='green'
+[1792583115.899493030] [INFO] [vision_node]: Found 'green' -> pixel=(361.7,212.8)  x=0.3350m  y=-0.0666m  area=223px
+[1792583129.222474454] [INFO] [vision_node]: Detection request: color='green'
+[1792583129.451526864] [INFO] [vision_node]: Found 'green' -> pixel=(84.7,448.7)  x=0.0305m  y=0.2899m  area=8716px
+[1792583129.769934055] [INFO] [vision_node]: Detection request: color='green'
+[1792583130.115014083] [INFO] [vision_node]: Found 'green' -> pixel=(73.0,305.3)  x=0.2165m  y=0.3066m  area=2065px
+[1792583143.870613179] [INFO] [vision_node]: Detection request: color='green'
+[1792583143.988971260] [WARN] [vision_node]: No 'green' object detected
+[1792583144.011978840] [INFO] [vision_node]:   Debug mask written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_mask_green.png -- contour areas found: [] (MIN_CONTOUR_AREA_PX=120)
+  Exact input frame written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_green.png -- run `python3 vision.py /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_green.png` to compare directly.
+[1792583387.768060064] [INFO] [vision_node]: Detection request: color='green'
+[1792583387.848255548] [WARN] [vision_node]: No 'green' object detected
+[1792583387.864663125] [INFO] [vision_node]:   Debug mask written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_mask_green.png -- contour areas found: [42, 10] (MIN_CONTOUR_AREA_PX=120)
+  Exact input frame written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_green.png -- run `python3 vision.py /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_green.png` to compare directly.
+[1792583412.302140784] [INFO] [vision_node]: Detection request: color='green'
+[1792583412.402680160] [INFO] [vision_node]: Found 'green' -> pixel=(420.3,158.5)  x=0.4053m  y=-0.1420m  area=140px
+[1792583424.521339126] [INFO] [vision_node]: Detection request: color='green'
+[1792583424.737750491] [WARN] [vision_node]: No 'green' object detected
+[1792583424.759983964] [INFO] [vision_node]:   Debug mask written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_mask_green.png -- contour areas found: [8, 4, 4, 4, 4] (MIN_CONTOUR_AREA_PX=120)
+  Exact input frame written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_green.png -- run `python3 vision.py /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_green.png` to compare directly.
+[1792583484.705135814] [INFO] [vision_node]: Detection request: color='green'
+[1792583484.801060770] [INFO] [vision_node]: Found 'green' -> pixel=(352.5,209.2)  x=0.3399m  y=-0.0547m  area=227px
+[1792583496.981724906] [INFO] [vision_node]: Detection request: color='green'
+[1792583497.247624229] [INFO] [vision_node]: Found 'green' -> pixel=(123.8,442.5)  x=0.0385m  y=0.2395m  area=10439px
+[1792583497.544753453] [INFO] [vision_node]: Detection request: color='green'
+[1792583497.922928073] [INFO] [vision_node]: Found 'green' -> pixel=(123.0,443.4)  x=0.0373m  y=0.2404m  area=10448px
+[1792583521.711889970] [INFO] [vision_node]: Detection request: color='blue'
+[1792583521.819418123] [INFO] [vision_node]: Found 'blue' -> pixel=(263.8,162.0)  x=0.4018m  y=0.0604m  area=222px
+[1792583535.047056878] [INFO] [vision_node]: Detection request: color='blue'
+[1792583535.218468160] [INFO] [vision_node]: Found 'blue' -> pixel=(244.6,462.2)  x=0.0127m  y=0.0832m  area=3572px
+[1792583535.526467489] [INFO] [vision_node]: Detection request: color='blue'
+[1792583535.881490422] [INFO] [vision_node]: Found 'blue' -> pixel=(292.5,470.5)  x=0.0019m  y=0.0214m  area=993px
+[1792583536.187498860] [INFO] [vision_node]: Detection request: color='blue'
+[1792583536.537895961] [INFO] [vision_node]: Found 'blue' -> pixel=(52.6,112.4)  x=0.4679m  y=0.3351m  area=2732px
+[1792583551.365061125] [INFO] [vision_node]: Detection request: color='blue'
+[1792583551.583388091] [WARN] [vision_node]: No 'blue' object detected
+[1792583551.603479053] [INFO] [vision_node]:   Debug mask written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_mask_blue.png -- contour areas found: [] (MIN_CONTOUR_AREA_PX=120)
+  Exact input frame written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_blue.png -- run `python3 vision.py /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_blue.png` to compare directly.
+[1792583588.766733706] [INFO] [vision_node]: Detection request: color='red'
+[1792583588.873198702] [INFO] [vision_node]: Found 'red' -> pixel=(314.2,466.8)  x=0.0067m  y=-0.0065m  area=964px
+[1792583589.164726444] [INFO] [vision_node]: Detection request: color='red'
+[1792583589.281724160] [INFO] [vision_node]: Found 'red' -> pixel=(314.7,466.2)  x=0.0074m  y=-0.0071m  area=935px
+[1792583594.723014758] [INFO] [vision_node]: Detection request: color='red'
+[1792583594.826727634] [INFO] [vision_node]: Found 'red' -> pixel=(312.1,466.7)  x=0.0068m  y=-0.0039m  area=900px
+[1792583595.100992469] [INFO] [vision_node]: Detection request: color='red'
+[1792583595.229628005] [INFO] [vision_node]: Found 'red' -> pixel=(315.2,466.9)  x=0.0066m  y=-0.0078m  area=882px
+[1792583603.461776158] [INFO] [vision_node]: Detection request: color='yellow'
+[1792583603.547870915] [INFO] [vision_node]: Found 'yellow' -> pixel=(397.6,195.6)  x=0.3572m  y=-0.1129m  area=222px
+[1792583617.001842677] [INFO] [vision_node]: Detection request: color='yellow'
+[1792583617.239761673] [WARN] [vision_node]: No 'yellow' object detected
+[1792583617.260595896] [INFO] [vision_node]:   Debug mask written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_mask_yellow.png -- contour areas found: [] (MIN_CONTOUR_AREA_PX=120)
+  Exact input frame written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_yellow.png -- run `python3 vision.py /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_yellow.png` to compare directly.
+[1792583717.524344723] [INFO] [vision_node]: Detection request: color='yellow'
+[1792583717.629216627] [WARN] [vision_node]: No 'yellow' object detected
+[1792583717.650747705] [INFO] [vision_node]:   Debug mask written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_mask_yellow.png -- contour areas found: [6] (MIN_CONTOUR_AREA_PX=120)
+  Exact input frame written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_yellow.png -- run `python3 vision.py /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_yellow.png` to compare directly.
+[1792583720.952950900] [INFO] [vision_node]: Detection request: color='blue'
+[1792583721.049991360] [WARN] [vision_node]: No 'blue' object detected
+[1792583721.075843322] [INFO] [vision_node]:   Debug mask written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_mask_blue.png -- contour areas found: [] (MIN_CONTOUR_AREA_PX=120)
+  Exact input frame written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_blue.png -- run `python3 vision.py /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_blue.png` to compare directly.
+[1792583724.326059680] [INFO] [vision_node]: Detection request: color='green'
+[1792583724.445019216] [WARN] [vision_node]: No 'green' object detected
+[1792583724.470593417] [INFO] [vision_node]:   Debug mask written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_mask_green.png -- contour areas found: [] (MIN_CONTOUR_AREA_PX=120)
+  Exact input frame written to /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_green.png -- run `python3 vision.py /home/bika/kuka_ws/src/kuka_ros2_demo/data/vision_debug_frame_green.png` to compare directly.

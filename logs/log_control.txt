@@ -1,0 +1,488 @@
+[1792582977.353796087] [INFO] 
+[control_server]: Publishing gripper commands on /gripper_cmd
+[1792582977.354418425] [INFO] 
+[control_server]: Waiting for MoveGroup action server...
+[1792582978.356051809] [INFO] 
+[control_server]: Waiting for ApplyPlanningScene service...
+[1792582978.356797479] [INFO] 
+[control_server]: Control Server online.
+[1792582978.357444347] [INFO] 
+[control_server]: === Building scene ===
+[1792582978.357947522] [INFO] 
+[control_server]: === Scene ready ===
+[1792583115.904988263] [INFO] 
+[control_server]: === Task: GREEN_CUBE ===
+[1792583115.905815218] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583115.906999798] [INFO] 
+[control_server]:   [PTP 50%] → (0.3350, -0.0666, 0.2500) m
+[1792583118.041671011] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583118.042252208] [INFO] 
+[control_server]:   [2/7] Pick → contact (LIN)
+[1792583118.044819170] [INFO] 
+[control_server]:   Scene: removed world object "green_cube"
+[1792583118.045799210] [INFO] 
+[control_server]:   [LIN 20%] → (0.3350, -0.0666, 0.0820) m
+[1792583119.463611281] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583119.465462846] [INFO] 
+[control_server]:   [GRIPPER CMD → ON  (pick)]
+[1792583119.470723645] [INFO] 
+[control_server]:   Scene: "green_cube" attached to tool0
+[1792583119.984095820] [INFO] 
+[control_server]:   [3a/7] Retract straight up (LIN)
+[1792583119.988109372] [INFO] 
+[control_server]:   [LIN 20%] → (0.3350, -0.0666, 0.2500) m
+[1792583121.392874435] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583121.394689424] [INFO] 
+[control_server]:   [3b/7] Transit → above place (PTP)
+[1792583121.397315162] [INFO] 
+[control_server]:   [PTP 50%] → (0.1427, -0.7465, 0.2500) m
+[1792583123.128605756] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583123.129129543] [INFO] 
+[control_server]:   [4/7] Place → contact (PTP)
+[1792583123.129911295] [INFO] 
+[control_server]:   [PTP 20%] → (0.1427, -0.7465, -0.0173) m
+[1792583124.482321828] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583124.483743687] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583124.488780205] [INFO] 
+[control_server]:   Scene: "green_cube" detached
+[1792583124.899201551] [INFO] 
+[control_server]:   [5/7] Place → retract (LIN)
+[1792583124.903252101] [INFO] 
+[control_server]:   [LIN 20%] → (0.1427, -0.7465, 0.1027) m
+[1792583126.109399485] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583126.110251956] [INFO] 
+[control_server]:   [6/7] Parking at observation pose (PTP)
+[1792583126.111192699] [INFO] 
+[control_server]:   [PTP 50%] → (0.2770, -0.0073, 1.0970) m
+[1792583129.013997294] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583129.016073515] [INFO] 
+[control_server]: === Complete: GREEN_CUBE ===
+[1792583129.457167649] [INFO] 
+[control_server]: === Task: GREEN_CUBE ===
+[1792583129.458014074] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583129.459353373] [INFO] 
+[control_server]:   [PTP 50%] → (0.0305, 0.2899, 0.2500) m
+[1792583129.522757825] [ERROR] 
+[control_server]:   ✗ FAILED (error_code=-31)
+[1792583129.523395664] [ERROR] 
+[control_server]:     -31 = NO_IK_SOLUTION. Likely a genuine reachability limit at this (x,y) with the fixed orientation constraint -- see notes on workspace-edge picks near the base. Not necessarily a bug; consider whether this pick location is too close to the base/workspace boundary.
+[1792583129.523740019] [ERROR] 
+[control_server]:   ABORTED: Transit to pick column failed
+[1792583129.524205894] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583130.121718277] [INFO] 
+[control_server]: === Task: GREEN_CUBE ===
+[1792583130.122416341] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583130.123453783] [INFO] 
+[control_server]:   [PTP 50%] → (0.2165, 0.3066, 0.2500) m
+[1792583132.232632985] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583132.233625584] [INFO] 
+[control_server]:   [2/7] Pick → contact (LIN)
+[1792583132.237475815] [INFO] 
+[control_server]:   Scene: removed world object "green_cube"
+[1792583132.238982505] [INFO] 
+[control_server]:   [LIN 20%] → (0.2165, 0.3066, 0.0820) m
+[1792583133.642052478] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583133.643358703] [INFO] 
+[control_server]:   [GRIPPER CMD → ON  (pick)]
+[1792583133.649075804] [INFO] 
+[control_server]:   Scene: "green_cube" attached to tool0
+[1792583134.160150462] [INFO] 
+[control_server]:   [3a/7] Retract straight up (LIN)
+[1792583134.164541965] [INFO] 
+[control_server]:   [LIN 20%] → (0.2165, 0.3066, 0.2500) m
+[1792583135.583981398] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583135.586610450] [INFO] 
+[control_server]:   [3b/7] Transit → above place (PTP)
+[1792583135.590023284] [INFO] 
+[control_server]:   [PTP 50%] → (0.1427, -0.7465, 0.2500) m
+[1792583138.221242445] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583138.222734891] [INFO] 
+[control_server]:   [4/7] Place → contact (PTP)
+[1792583138.224481360] [INFO] 
+[control_server]:   [PTP 20%] → (0.1427, -0.7465, -0.0173) m
+[1792583139.570565273] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583139.571838877] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583139.575554448] [INFO] 
+[control_server]:   Scene: "green_cube" detached
+[1792583139.985537973] [INFO] 
+[control_server]:   [5/7] Place → retract (LIN)
+[1792583139.989757220] [INFO] 
+[control_server]:   [LIN 20%] → (0.1427, -0.7465, 0.1027) m
+[1792583141.202903887] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583141.204770578] [INFO] 
+[control_server]:   [6/7] Parking at observation pose (PTP)
+[1792583141.206763156] [INFO] 
+[control_server]:   [PTP 50%] → (0.2770, -0.0073, 1.0970) m
+[1792583143.629261300] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583143.630565207] [INFO] 
+[control_server]: === Complete: GREEN_CUBE ===
+[1792583412.409169732] [INFO] 
+[control_server]: === Task: GREEN_CUBE ===
+[1792583412.410112966] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583412.411450900] [INFO] 
+[control_server]:   [PTP 50%] → (0.4053, -0.1420, 0.2500) m
+[1792583414.491157404] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583414.492234302] [INFO] 
+[control_server]:   [2/7] Pick → contact (LIN)
+[1792583414.496599811] [INFO] 
+[control_server]:   Scene: removed world object "green_cube"
+[1792583414.498922974] [INFO] 
+[control_server]:   [LIN 20%] → (0.4053, -0.1420, 0.0820) m
+[1792583415.888854382] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583415.889602704] [INFO] 
+[control_server]:   [GRIPPER CMD → ON  (pick)]
+[1792583415.892548665] [INFO] 
+[control_server]:   Scene: "green_cube" attached to tool0
+[1792583416.403197941] [INFO] 
+[control_server]:   [3a/7] Retract straight up (LIN)
+[1792583416.405133705] [INFO] 
+[control_server]:   [LIN 20%] → (0.4053, -0.1420, 0.2500) m
+[1792583417.812176325] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583417.813545386] [INFO] 
+[control_server]:   [3b/7] Transit → above place (PTP)
+[1792583417.815728276] [INFO] 
+[control_server]:   [PTP 50%] → (0.1427, -0.7465, 0.2500) m
+[1792583419.449766725] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583419.450851319] [INFO] 
+[control_server]:   [4/7] Place → contact (PTP)
+[1792583419.451996293] [INFO] 
+[control_server]:   [PTP 20%] → (0.1427, -0.7465, -0.0173) m
+[1792583420.801350853] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583420.802687813] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583420.808244023] [INFO] 
+[control_server]:   Scene: "green_cube" detached
+[1792583421.219605010] [INFO] 
+[control_server]:   [5/7] Place → retract (LIN)
+[1792583421.222521978] [INFO] 
+[control_server]:   [LIN 20%] → (0.1427, -0.7465, 0.1027) m
+[1792583422.412339407] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583422.413842159] [INFO] 
+[control_server]:   [6/7] Parking at observation pose (PTP)
+[1792583422.415271261] [INFO] 
+[control_server]:   [PTP 50%] → (0.2770, -0.0073, 1.0970) m
+[1792583424.272599018] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583424.274042520] [INFO] 
+[control_server]: === Complete: GREEN_CUBE ===
+[1792583484.805988858] [INFO] 
+[control_server]: === Task: GREEN_CUBE ===
+[1792583484.806688980] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583484.807641785] [INFO] 
+[control_server]:   [PTP 50%] → (0.3399, -0.0547, 0.2500) m
+[1792583486.941892886] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583486.942980816] [INFO] 
+[control_server]:   [2/7] Pick → contact (LIN)
+[1792583486.946931253] [INFO] 
+[control_server]:   Scene: removed world object "green_cube"
+[1792583486.948449307] [INFO] 
+[control_server]:   [LIN 20%] → (0.3399, -0.0547, 0.0820) m
+[1792583488.355777826] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583488.358219274] [INFO] 
+[control_server]:   [GRIPPER CMD → ON  (pick)]
+[1792583488.365941955] [INFO] 
+[control_server]:   Scene: "green_cube" attached to tool0
+[1792583488.876984291] [INFO] 
+[control_server]:   [3a/7] Retract straight up (LIN)
+[1792583488.881837645] [INFO] 
+[control_server]:   [LIN 20%] → (0.3399, -0.0547, 0.2500) m
+[1792583490.284724235] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583490.286242409] [INFO] 
+[control_server]:   [3b/7] Transit → above place (PTP)
+[1792583490.288147406] [INFO] 
+[control_server]:   [PTP 50%] → (0.1427, -0.7465, 0.2500) m
+[1792583492.092659214] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583492.094794090] [INFO] 
+[control_server]:   [4/7] Place → contact (PTP)
+[1792583492.096401096] [INFO] 
+[control_server]:   [PTP 20%] → (0.1427, -0.7465, -0.0173) m
+[1792583493.433559362] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583493.434907875] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583493.439818523] [INFO] 
+[control_server]:   Scene: "green_cube" detached
+[1792583493.849758076] [INFO] 
+[control_server]:   [5/7] Place → retract (LIN)
+[1792583493.853123078] [INFO] 
+[control_server]:   [LIN 20%] → (0.1427, -0.7465, 0.1027) m
+[1792583495.050977348] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583495.053126208] [INFO] 
+[control_server]:   [6/7] Parking at observation pose (PTP)
+[1792583495.054788193] [INFO] 
+[control_server]:   [PTP 50%] → (0.2770, -0.0073, 1.0970) m
+[1792583496.765611149] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583496.767492103] [INFO] 
+[control_server]: === Complete: GREEN_CUBE ===
+[1792583497.252952246] [INFO] 
+[control_server]: === Task: GREEN_CUBE ===
+[1792583497.253737058] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583497.254893992] [INFO] 
+[control_server]:   [PTP 50%] → (0.0385, 0.2395, 0.2500) m
+[1792583497.320647815] [ERROR] 
+[control_server]:   ✗ FAILED (error_code=-31)
+[1792583497.321667854] [ERROR] 
+[control_server]:     -31 = NO_IK_SOLUTION. Likely a genuine reachability limit at this (x,y) with the fixed orientation constraint -- see notes on workspace-edge picks near the base. Not necessarily a bug; consider whether this pick location is too close to the base/workspace boundary.
+[1792583497.322215210] [ERROR] 
+[control_server]:   ABORTED: Transit to pick column failed
+[1792583497.322885373] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583521.826120101] [INFO] 
+[control_server]: === Task: BLUE_CUBE ===
+[1792583521.828463767] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583521.830113029] [INFO] 
+[control_server]:   [PTP 50%] → (0.4018, 0.0604, 0.2500) m
+[1792583523.543213089] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583523.545081726] [INFO] 
+[control_server]:   [2/7] Pick → contact (LIN)
+[1792583523.550076994] [INFO] 
+[control_server]:   Scene: removed world object "blue_cube"
+[1792583523.552087447] [INFO] 
+[control_server]:   [LIN 20%] → (0.4018, 0.0604, 0.0820) m
+[1792583524.967332869] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583524.970347931] [INFO] 
+[control_server]:   [GRIPPER CMD → ON  (pick)]
+[1792583524.976063294] [INFO] 
+[control_server]:   Scene: "blue_cube" attached to tool0
+[1792583525.486996885] [INFO] 
+[control_server]:   [3a/7] Retract straight up (LIN)
+[1792583525.489138217] [INFO] 
+[control_server]:   [LIN 20%] → (0.4018, 0.0604, 0.2500) m
+[1792583526.891043061] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583526.892047688] [INFO] 
+[control_server]:   [3b/7] Transit → above place (PTP)
+[1792583526.893331463] [INFO] 
+[control_server]:   [PTP 50%] → (0.1427, -0.7465, 0.2500) m
+[1792583528.801715627] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583528.803336253] [INFO] 
+[control_server]:   [4/7] Place → contact (PTP)
+[1792583528.806167969] [INFO] 
+[control_server]:   [PTP 20%] → (0.1427, -0.7465, -0.0173) m
+[1792583530.152218828] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583530.153350073] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583530.156787661] [INFO] 
+[control_server]:   Scene: "blue_cube" detached
+[1792583530.565808629] [INFO] 
+[control_server]:   [5/7] Place → retract (LIN)
+[1792583530.567328260] [INFO] 
+[control_server]:   [LIN 20%] → (0.1427, -0.7465, 0.1027) m
+[1792583531.769073073] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583531.769898316] [INFO] 
+[control_server]:   [6/7] Parking at observation pose (PTP)
+[1792583531.770821048] [INFO] 
+[control_server]:   [PTP 50%] → (0.2770, -0.0073, 1.0970) m
+[1792583534.826372688] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583534.828117271] [INFO] 
+[control_server]: === Complete: BLUE_CUBE ===
+[1792583535.224272176] [INFO] 
+[control_server]: === Task: BLUE_CUBE ===
+[1792583535.225006932] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583535.226164968] [INFO] 
+[control_server]:   [PTP 50%] → (0.0127, 0.0832, 0.2500) m
+[1792583535.310032336] [ERROR] 
+[control_server]:   ✗ FAILED (error_code=-31)
+[1792583535.310690778] [ERROR] 
+[control_server]:     -31 = NO_IK_SOLUTION. Likely a genuine reachability limit at this (x,y) with the fixed orientation constraint -- see notes on workspace-edge picks near the base. Not necessarily a bug; consider whether this pick location is too close to the base/workspace boundary.
+[1792583535.311200013] [ERROR] 
+[control_server]:   ABORTED: Transit to pick column failed
+[1792583535.311839950] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583535.887646248] [INFO] 
+[control_server]: === Task: BLUE_CUBE ===
+[1792583535.888762298] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583535.890604177] [INFO] 
+[control_server]:   [PTP 50%] → (0.0019, 0.0214, 0.2500) m
+[1792583535.970144007] [ERROR] 
+[control_server]:   ✗ FAILED (error_code=-31)
+[1792583535.971186031] [ERROR] 
+[control_server]:     -31 = NO_IK_SOLUTION. Likely a genuine reachability limit at this (x,y) with the fixed orientation constraint -- see notes on workspace-edge picks near the base. Not necessarily a bug; consider whether this pick location is too close to the base/workspace boundary.
+[1792583535.971559674] [ERROR] 
+[control_server]:   ABORTED: Transit to pick column failed
+[1792583535.972216856] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583536.543754924] [INFO] 
+[control_server]: === Task: BLUE_CUBE ===
+[1792583536.544867242] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583536.546850716] [INFO] 
+[control_server]:   [PTP 50%] → (0.4679, 0.3351, 0.2500) m
+[1792583538.353976489] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583538.355517276] [INFO] 
+[control_server]:   [2/7] Pick → contact (LIN)
+[1792583538.360697666] [INFO] 
+[control_server]:   Scene: removed world object "blue_cube"
+[1792583538.362773770] [INFO] 
+[control_server]:   [LIN 20%] → (0.4679, 0.3351, 0.0820) m
+[1792583539.753350197] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583539.755017384] [INFO] 
+[control_server]:   [GRIPPER CMD → ON  (pick)]
+[1792583539.760449112] [INFO] 
+[control_server]:   Scene: "blue_cube" attached to tool0
+[1792583540.269869526] [INFO] 
+[control_server]:   [3a/7] Retract straight up (LIN)
+[1792583540.270628007] [INFO] 
+[control_server]:   [LIN 20%] → (0.4679, 0.3351, 0.2500) m
+[1792583541.675544320] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583541.677685067] [INFO] 
+[control_server]:   [3b/7] Transit → above place (PTP)
+[1792583541.680269348] [INFO] 
+[control_server]:   [PTP 50%] → (0.1427, -0.7465, 0.2500) m
+[1792583544.124808683] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583544.126662241] [INFO] 
+[control_server]:   [4/7] Place → contact (PTP)
+[1792583544.128745911] [INFO] 
+[control_server]:   [PTP 20%] → (0.1427, -0.7465, -0.0173) m
+[1792583546.971359936] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583546.972524808] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583546.976068049] [INFO] 
+[control_server]:   Scene: "blue_cube" detached
+[1792583547.385960724] [INFO] 
+[control_server]:   [5/7] Place → retract (LIN)
+[1792583547.389719919] [INFO] 
+[control_server]:   [LIN 20%] → (0.1427, -0.7465, 0.1027) m
+[1792583548.603965421] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583548.606809260] [INFO] 
+[control_server]:   [6/7] Parking at observation pose (PTP)
+[1792583548.609156146] [INFO] 
+[control_server]:   [PTP 50%] → (0.2770, -0.0073, 1.0970) m
+[1792583551.154196625] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583551.155860760] [INFO] 
+[control_server]: === Complete: BLUE_CUBE ===
+[1792583588.879636441] [INFO] 
+[control_server]: === Task: RED_CUBE ===
+[1792583588.880926332] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583588.882352644] [INFO] 
+[control_server]:   [PTP 50%] → (0.0067, -0.0065, 0.2500) m
+[1792583588.946931850] [ERROR] 
+[control_server]:   ✗ FAILED (error_code=-31)
+[1792583588.947661867] [ERROR] 
+[control_server]:     -31 = NO_IK_SOLUTION. Likely a genuine reachability limit at this (x,y) with the fixed orientation constraint -- see notes on workspace-edge picks near the base. Not necessarily a bug; consider whether this pick location is too close to the base/workspace boundary.
+[1792583588.948111982] [ERROR] 
+[control_server]:   ABORTED: Transit to pick column failed
+[1792583588.948815564] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583594.832909730] [INFO] 
+[control_server]: === Task: RED_CUBE ===
+[1792583594.833632164] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583594.835177772] [INFO] 
+[control_server]:   [PTP 50%] → (0.0068, -0.0039, 0.2500) m
+[1792583594.899804944] [ERROR] 
+[control_server]:   ✗ FAILED (error_code=-31)
+[1792583594.900364983] [ERROR] 
+[control_server]:     -31 = NO_IK_SOLUTION. Likely a genuine reachability limit at this (x,y) with the fixed orientation constraint -- see notes on workspace-edge picks near the base. Not necessarily a bug; consider whether this pick location is too close to the base/workspace boundary.
+[1792583594.900722821] [ERROR] 
+[control_server]:   ABORTED: Transit to pick column failed
+[1792583594.901128617] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583603.555742586] [INFO] 
+[control_server]: === Task: YELLOW_CUBE ===
+[1792583603.556803054] [INFO] 
+[control_server]:   [1/7] Transit → above pick (PTP)
+[1792583603.558347043] [INFO] 
+[control_server]:   [PTP 50%] → (0.3572, -0.1129, 0.2500) m
+[1792583605.721259918] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583605.722592529] [INFO] 
+[control_server]:   [2/7] Pick → contact (LIN)
+[1792583605.726407431] [INFO] 
+[control_server]:   Scene: removed world object "yellow_cube"
+[1792583605.727884878] [INFO] 
+[control_server]:   [LIN 20%] → (0.3572, -0.1129, 0.0820) m
+[1792583607.133800200] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583607.134798978] [INFO] 
+[control_server]:   [GRIPPER CMD → ON  (pick)]
+[1792583607.138814709] [INFO] 
+[control_server]:   Scene: "yellow_cube" attached to tool0
+[1792583607.650835660] [INFO] 
+[control_server]:   [3a/7] Retract straight up (LIN)
+[1792583607.654207365] [INFO] 
+[control_server]:   [LIN 20%] → (0.3572, -0.1129, 0.2500) m
+[1792583609.050008459] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583609.051257048] [INFO] 
+[control_server]:   [3b/7] Transit → above place (PTP)
+[1792583609.052831970] [INFO] 
+[control_server]:   [PTP 50%] → (0.1427, -0.7465, 0.2500) m
+[1792583610.762167136] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583610.763791925] [INFO] 
+[control_server]:   [4/7] Place → contact (PTP)
+[1792583610.765845012] [INFO] 
+[control_server]:   [PTP 20%] → (0.1427, -0.7465, -0.0173) m
+[1792583612.126551825] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583612.128436615] [INFO] 
+[control_server]:   [GRIPPER CMD → OFF (place)]
+[1792583612.133336185] [INFO] 
+[control_server]:   Scene: "yellow_cube" detached
+[1792583612.543221719] [INFO] 
+[control_server]:   [5/7] Place → retract (LIN)
+[1792583612.548095982] [INFO] 
+[control_server]:   [LIN 20%] → (0.1427, -0.7465, 0.1027) m
+[1792583613.750915110] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583613.752529355] [INFO] 
+[control_server]:   [6/7] Parking at observation pose (PTP)
+[1792583613.753920659] [INFO] 
+[control_server]:   [PTP 50%] → (0.2770, -0.0073, 1.0970) m
+[1792583616.790333041] [INFO] 
+[control_server]:   ✓ SUCCESS
+[1792583616.791726909] [INFO] 
+[control_server]: === Complete: YELLOW_CUBE ===

@@ -1,0 +1,5 @@
+marker 8 at X=318.9 Y=6.3 mm
+turn +0: ok
+turn +90: 2 mm toward the robo base
+turn -90: ok
+turn +180: 3 mm towards 11

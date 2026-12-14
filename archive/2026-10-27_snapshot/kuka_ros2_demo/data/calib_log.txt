@@ -1,0 +1,28 @@
+Preprocessing: unsharp mask + loosened detector params (use --no-preprocess to disable)
+Saved annotated debug image to aruco_debug.png
+Detected 8 marker(s): [1, 3, 5, 6, 7, 9, 10, 11]
+  ID  1 -> pixel ( 577.35,  383.87)
+  ID  3 -> pixel ( 465.96,  350.30)
+  ID  5 -> pixel ( 305.80,   69.33)
+  ID  6 -> pixel ( 571.93,   63.77)
+  ID  7 -> pixel ( 576.86,  240.89)
+  ID  9 -> pixel ( 174.92,  304.60)
+  ID 10 -> pixel ( 175.68,  146.75)
+  ID 11 -> pixel ( 443.68,  241.40)
+WARNING -- Missing expected marker IDs: [0, 2, 4, 8]
+Homography solved using 6/8 inlier points.
+H =
+[[-2.12162378e-03 -1.30281564e+00  6.15575882e+02]
+ [-1.30215474e+00 -5.36807311e-03  4.05038607e+02]
+ [ 1.11109335e-05  1.60364123e-05  1.00000000e+00]]
+  ID  1: true=(112.6,-344.2)mm  reproj=(112.8,-344.5)mm  err=0.38mm
+  ID  3: true=(115.1,342.1)mm  reproj=(156.5,-201.4)mm  err=545.08mm
+  ID  5: true=(521.8,6.7)mm  reproj=(522.2,6.4)mm  err=0.56mm
+  ID  6: true=(527.2,-337.7)mm  reproj=(527.4,-337.6)mm  err=0.26mm
+  ID  7: true=(298.1,-344.1)mm  reproj=(297.5,-343.9)mm  err=0.65mm
+  ID  9: true=(216.6,174.2)mm  reproj=(216.9,174.4)mm  err=0.40mm
+  ID 10: true=(422.8,174.8)mm  reproj=(422.2,174.7)mm  err=0.65mm
+  ID 11: true=(298.3,176.9)mm  reproj=(297.5,-172.5)mm  err=349.41mm
+
+Reprojection error -- mean: 112.17mm  max: 545.08mm
+Saved homography matrix to aruco_homography.npy

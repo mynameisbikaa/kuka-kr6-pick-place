@@ -1,0 +1,18 @@
+# pick_ik instead of KDL (2026-10-27). KDL's random restarts gave
+# intermittent NO_IK_SOLUTION for reachable poses and arbitrary wrist
+# configurations (A6 near +-350, wrist flips). pick_ik starts from the seed
+# (current state) and only goes global if the local solve fails.
+# Requires: sudo apt install ros-jazzy-pick-ik
+manipulator:
+  kinematics_solver: pick_ik/PickIkPlugin
+  kinematics_solver_timeout: 0.1
+  kinematics_solver_attempts: 3
+  mode: global
+  stop_optimization_on_valid_solution: true
+  position_scale: 1.0
+  rotation_scale: 1.0
+  position_threshold: 0.0005
+  orientation_threshold: 0.005
+  cost_threshold: 0.001
+  minimal_displacement_weight: 0.0
+  gd_step_size: 0.0001

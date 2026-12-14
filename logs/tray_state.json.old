@@ -1,0 +1,19 @@
+{
+ "placed": [
+  {
+   "cls": "modeling_tool",
+   "index": 1,
+   "right_edge_mm": -58.9233406894718
+  },
+  {
+   "cls": "tweezers",
+   "index": 2,
+   "right_edge_mm": -30.039656092514157
+  },
+  {
+   "cls": "scissors",
+   "index": 3,
+   "right_edge_mm": 45.1806181360978
+  }
+ ]
+}

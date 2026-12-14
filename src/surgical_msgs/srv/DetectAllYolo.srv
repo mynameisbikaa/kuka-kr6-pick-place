@@ -1,0 +1,18 @@
+# DetectAllYolo.srv (2026-12-04) -- EVERY part on the pick table in one frame,
+# for the Mayo tray layout (pick_place_coordinator, tray mode).
+# Served by vision_detect_node.py as /detect_all_yolo. Positions in metres,
+# base frame; angles in degrees, base frame.
+---
+string[] object_class
+float32[] confidence
+float64[] x                 # grasp point (fingertip centre), as DetectObjectYolo
+float64[] y
+bool[] has_grasp
+float64[] grasp_yaw_deg     # fingers close along, [-90, 90)
+float64[] grasp_width_mm
+float64[] mid_x             # middle of the part's length
+float64[] mid_y
+float64[] axis_deg          # long axis, pointing to the tip when has_tip
+bool[] has_tip
+float64[] length_mm
+float64[] width_mm          # full footprint across the long axis

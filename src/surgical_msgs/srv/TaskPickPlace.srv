@@ -1,0 +1,18 @@
+string object_id
+geometry_msgs/Pose pick_pose
+geometry_msgs/Pose place_pose
+# 2026-11-26: false (default) = old behaviour, fixed pick orientation.
+# true = turn the gripper about the vertical so the fingers close along
+# pick_yaw_deg (base frame), keeping the fingertip XY at pick_pose.
+bool use_pick_yaw
+float64 pick_yaw_deg
+# 2026-12-04 Mayo tray: true = place_pose.position is the FINGERTIP release
+# point on the tray (z = flange drop height) and the wrist is turned by
+# place_turn_deg there (NOT folded to +-90: the part must keep its tip
+# direction). Runs the tray sequence (tray_layout.TRAY_*) even in lift-test
+# mode; pick_place_constants.TRAY_DRY_RUN = True only shows it.
+bool use_place_turn
+float64 place_turn_deg
+---
+bool success
+string message

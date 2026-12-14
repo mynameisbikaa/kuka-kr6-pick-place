@@ -1,0 +1,10 @@
+train: images
+val: images
+names:
+  0: scissors
+  1: pen
+  2: needle_file
+  3: modeling_tool
+  4: hex_key
+  5: tweezers
+  6: spatula
